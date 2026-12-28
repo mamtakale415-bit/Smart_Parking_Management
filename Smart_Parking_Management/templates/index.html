@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}ParkSmart | Home{% endblock %}{% block content %}
+<section class="hero"><div><span class="eyebrow">SMARTER PARKING · LESS WAITING</span><h1>Find your space.<br><em>Park with ease.</em></h1><p>Check parking availability and reserve a space in just a few clicks.</p><a class="button" href="{{ url_for('register') }}">Get started →</a></div><div class="hero-art">🅿️<div class="art-label">PARKING<br>MADE SIMPLE</div></div></section>
+<section><div class="section-heading"><div><span class="eyebrow">LIVE OVERVIEW</span><h2>Parking availability</h2></div><span class="muted">Sample local project data</span></div><div class="slot-grid">{% for slot in slots %}<div class="slot-card {{ 'occupied' if slot.occupied else 'available' }}"><strong>{{ slot.slot_name }}</strong><span>{{ slot.vehicle_type }}</span><b>{{ 'Occupied' if slot.occupied else 'Available' }}</b></div>{% endfor %}</div></section>
+{% endblock %}
